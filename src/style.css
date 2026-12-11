@@ -2,12 +2,121 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  @apply bg-gradient-to-br from-[#fef3c7] via-[#fee2e2] to-[#bfdbfe];
+:root {
+  color: #344c3e;
+  background: #f7f2e8;
   font-family:
     system-ui,
     -apple-system,
     BlinkMacSystemFont,
     'Apple SD Gothic Neo',
     sans-serif;
+}
+
+body {
+  margin: 0;
+  min-width: 280px;
+  background-image: radial-gradient(#9b84621a 0.6px, transparent 0.6px);
+  background-size: 5px 5px;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid #a4473d;
+  outline-offset: 4px;
+}
+
+.event-page {
+  border-top: 5px solid #385843;
+}
+
+.event-header {
+  padding: 37px 16px 0;
+}
+
+.event-eyebrow {
+  margin-bottom: 12px;
+  color: #946940;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+}
+
+.event-title {
+  color: #34523f;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(36px, 7.5vw, 54px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.055em;
+}
+
+.event-title em {
+  color: #a4473d;
+  font-weight: 400;
+}
+
+.event-description {
+  margin-top: 13px;
+  color: #7c7b6e;
+  font-size: 12px;
+  line-height: 1.8;
+  word-break: keep-all;
+}
+
+.event-nav {
+  display: inline-flex;
+  gap: 4px;
+  margin-top: 21px;
+  padding: 4px;
+  border: 1px solid #d9d1bf;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.event-nav a {
+  padding: 7px 18px;
+  border-radius: 999px;
+  color: #7c7b6e;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.event-nav a:hover {
+  color: #34523f;
+  background: #eae6d9;
+}
+
+.event-nav .router-link-exact-active {
+  color: #fffaf0;
+  background: #385843;
+}
+
+.event-main {
+  padding: 24px 16px 0;
+}
+
+@media (max-width: 360px) {
+  .event-header {
+    padding-top: 28px;
+  }
+
+  .event-description {
+    max-width: 245px;
+    margin-inline: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .event-nav a {
+    transition: none;
+  }
 }

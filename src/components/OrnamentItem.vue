@@ -1,5 +1,11 @@
 <template>
-  <button class="ornament" :style="styleObject" @click="$emit('click')">
+  <button
+    type="button"
+    class="ornament"
+    :style="styleObject"
+    :aria-label="`${card.fromName}님이 ${card.toName}님에게 보낸 카드 보기`"
+    @click="$emit('click')"
+  >
     {{ emoji }}
   </button>
 </template>
@@ -45,13 +51,13 @@ const styleObject = computed<CSSProperties>(() => ({
 
 <style scoped>
 .ornament {
-  width: 28px;
-  height: 28px;
-  border-radius: 999px;
-  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 48% 52% 51% 49%;
+  border: 1px solid #c4a46c;
   cursor: pointer;
-  background: #fef3c7;
-  box-shadow: 0 3px 6px rgba(15, 23, 42, 0.25);
+  background: #fff6e5;
+  box-shadow: 0 2px 3px rgba(78, 66, 44, 0.16);
 
   display: flex;
   align-items: center;
@@ -61,6 +67,12 @@ const styleObject = computed<CSSProperties>(() => ({
   /* 기본: 둥둥 떠다니기 */
   animation: float 4s ease-in-out infinite;
   transition: transform 0.2s ease;
+}
+
+.ornament:focus-visible {
+  outline: 2px solid #9b4350;
+  outline-offset: 3px;
+  z-index: 1;
 }
 
 /* hover: 살짝 커지고 흔들 */
@@ -88,6 +100,14 @@ const styleObject = computed<CSSProperties>(() => ({
   }
   50% {
     transform: translate(-50%, -50%) rotate(6deg) scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ornament,
+  .ornament:hover {
+    animation: none;
+    transition: none;
   }
 }
 </style>

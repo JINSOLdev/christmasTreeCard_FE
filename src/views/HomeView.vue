@@ -5,12 +5,12 @@
     </section>
 
     <section class="actions-section">
-      <button
-        class="mt-3 px-5 py-2 rounded-xl bg-white/80 text-slate-700 border border-slate-200 shadow-sm hover:bg-white hover:-translate-y-0.5 transition transform"
-        @click="openCreateModal"
-      >
-        카드 작성
+      <p class="tree-caption">한 장의 카드, 하나의 따뜻한 마음</p>
+      <button class="create-card-button" type="button" @click="openCreateModal">
+        <span aria-hidden="true">＋</span>
+        트리에 마음 걸기
       </button>
+      <p class="action-hint">카드를 쓰면 트리에 장식이 하나 더해져요.</p>
     </section>
 
     <!-- 카드 작성 모달 -->
@@ -146,19 +146,56 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.home {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-}
-
-.tree-section {
-  width: 100%;
-  max-width: 400px;
-}
-
 .actions-section {
-  margin-top: 8px;
+  margin-top: 4px;
+  text-align: center;
+}
+
+.tree-caption {
+  color: #8a806b;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.create-card-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  margin-top: 18px;
+  padding: 12px 31px;
+  border: 1px solid #943e35;
+  border-radius: 6px;
+  background: #a4473d;
+  box-shadow: 0 3px 0 #813d33;
+  color: #fffaf0;
+  font-size: 13px;
+  font-weight: 600;
+  transition:
+    background-color 0.2s,
+    transform 0.2s;
+}
+
+.create-card-button:hover {
+  background: #943e35;
+  transform: translateY(-1px);
+}
+
+.create-card-button:active {
+  box-shadow: 0 1px 0 #813d33;
+  transform: translateY(2px);
+}
+
+.action-hint {
+  margin-top: 14px;
+  color: #8a806b;
+  font-size: 11px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .create-card-button {
+    transition: none;
+  }
 }
 </style>

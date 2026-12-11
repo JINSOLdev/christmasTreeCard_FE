@@ -1,16 +1,26 @@
 <template>
   <div class="tree-canvas">
     <div class="sky">
-      <div class="snow snow-1"></div>
-      <div class="snow snow-2"></div>
-      <div class="snow snow-3"></div>
-      <div class="snow snow-4"></div>
-      <div class="snow snow-5"></div>
-      <div class="snow snow-6"></div>
+      <div class="snow snow-1" aria-hidden="true"></div>
+      <div class="snow snow-2" aria-hidden="true"></div>
+      <div class="snow snow-3" aria-hidden="true"></div>
+      <div class="snow snow-4" aria-hidden="true"></div>
+      <div class="snow snow-5" aria-hidden="true"></div>
+      <div class="snow snow-6" aria-hidden="true"></div>
+      <span class="illustration-star star-left" aria-hidden="true">✳</span>
+      <span class="illustration-star star-right" aria-hidden="true">✧</span>
 
       <!-- 트리 이미지 -->
       <div class="tree-wrapper">
-        <img src="../assets/tree.png" class="tree-image" />
+        <img
+          src="../assets/tree-illustrated.png"
+          class="tree-image"
+          alt="금빛 별과 가랜드로 꾸민, 손으로 그린 초록 크리스마스 트리"
+          width="1280"
+          height="1280"
+          fetchpriority="high"
+          draggable="false"
+        />
 
         <!-- 오너먼트들 (트리 위에 달림) -->
         <OrnamentItem
@@ -59,11 +69,16 @@ function onClickOrnament(card: Card) {
 
 .sky {
   position: relative;
-  width: 320px;
-  height: 440px;
-  border-radius: 40px;
-  background: linear-gradient(to bottom, #fee9d6, #cfe6ff);
-  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+  width: min(100%, 344px);
+  aspect-ratio: 4 / 5;
+  border: 1px solid #d8d0bd;
+  border-radius: 48% 48% 8px 8px / 34% 34% 8px 8px;
+  background-color: #eeeade;
+  background-image: radial-gradient(#a494761c 0.7px, transparent 0.7px);
+  background-size: 4px 4px;
+  box-shadow:
+    0 7px 0 -3px #f7f2e8,
+    0 8px 0 -3px #d8d0bd;
   overflow: hidden;
 }
 
@@ -74,23 +89,44 @@ function onClickOrnament(card: Card) {
   display: flex;
   justify-content: center;
   align-items: center;
+  z-index: 1;
 }
 
 .tree-image {
   width: 100%;
+  height: auto;
   pointer-events: none;
   user-select: none;
+}
+
+.illustration-star {
+  position: absolute;
+  color: #b48b4c;
+  line-height: 1;
+}
+
+.star-left {
+  top: 31%;
+  left: 14%;
+  font-size: 22px;
+  transform: rotate(-12deg);
+}
+
+.star-right {
+  top: 22%;
+  right: 18%;
+  font-size: 28px;
+  transform: rotate(12deg);
 }
 
 /* 공통 눈 스타일 */
 .snow {
   position: absolute;
-  width: 5px;
-  height: 5px;
-  background: white;
+  width: 3px;
+  height: 3px;
+  background: #fffcf1;
   border-radius: 50%;
-  opacity: 0.9;
-  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.7));
+  opacity: 0.7;
   animation-name: snow-fall;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
@@ -207,6 +243,12 @@ function onClickOrnament(card: Card) {
   }
   100% {
     transform: translateY(420px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow {
+    animation: none;
   }
 }
 </style>
